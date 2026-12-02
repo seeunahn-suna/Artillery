@@ -1,0 +1,2 @@
+Windows x64 compilado con Unity 2022.3.62f3.
+Errores: 0. Advertencias: 1.
