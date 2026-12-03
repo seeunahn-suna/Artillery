@@ -1,0 +1,34 @@
+PASS La escena Artillery está abierta.
+PASS Universal Render Pipeline está asignado y activo.
+PASS El prefab Canon está guardado.
+PASS El prefab BarreraMadera está guardado.
+PASS El prefab ObstaculoPiedra está guardado.
+PASS El prefab Fortaleza está guardado.
+PASS El cañón tiene asignados el eje y la boca.
+PASS La cámara lateral es perpendicular al plano de apuntado XY.
+PASS El límite inferior de apuntado es 10 grados.
+PASS El límite superior de apuntado es 80 grados.
+PASS Apuntar hacia un punto diagonal produce 45 grados.
+PASS El giro del cañón permanece en una única dimensión del plano de pantalla.
+PASS Los obstáculos y la fortaleza tienen colisiones preparadas.
+PASS Hierarchy conserva los nombres coreanos y AdministradorJuego usa el nombre del enunciado.
+PASS La escena no tiene componentes con scripts perdidos.
+PASS Artillery es la escena inicial de la compilación.
+PASS El GameObject AdministradorJuego tiene el singleton asignado.
+PASS La sesión comienza con cinco disparos disponibles.
+PASS Un cañón sin proyectil asignado no consume munición.
+PASS El setter evita presupuestos negativos y un límite cero bloquea los disparos.
+PASS El cañón lanza un proyectil con munición disponible.
+PASS El proyectil sale en la dirección del cañón.
+PASS Una instancia duplicada se elimina y no repone los disparos gastados.
+PASS El proyectil avanza, cae por gravedad y permanece en el plano XY.
+PASS El disparo 2 consume exactamente una unidad de munición.
+PASS El disparo 3 consume exactamente una unidad de munición.
+PASS El disparo 4 consume exactamente una unidad de munición.
+PASS El disparo 5 consume exactamente una unidad de munición.
+PASS Cinco disparos generan cinco proyectiles y agotan la munición.
+PASS El sexto intento no genera un proyectil ni altera el contador.
+PASS La interfaz muestra cero disparos restantes.
+PASS Recargar la escena conserva una única instancia del administrador.
+PASS Recargar la escena durante la sesión no concede disparos adicionales.
+PASS El recorrido completo se ejecuta sin errores de consola.
