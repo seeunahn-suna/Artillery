@@ -9,6 +9,7 @@ using UnityEditor.Build.Reporting;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
 /// <summary>Verificaciones reproducibles de los requisitos de la actividad.</summary>
@@ -58,8 +59,8 @@ public static class VerificarModulo15
             "Los obstáculos y la fortaleza tienen colisiones preparadas.");
         var objetos = UnityEngine.SceneManagement.SceneManager.GetActiveScene().GetRootGameObjects()
             .SelectMany(r => r.GetComponentsInChildren<Transform>(true));
-        Comprobar(objetos.All(t => !Regex.IsMatch(t.name, "[a-zA-Z]")),
-            "Los nombres de los objetos de Hierarchy están en coreano.");
+        Comprobar(objetos.All(t => t.name == nameof(AdministradorJuego) || !Regex.IsMatch(t.name, "[a-zA-Z]")),
+            "Hierarchy conserva los nombres coreanos y AdministradorJuego usa el nombre del enunciado.");
         Comprobar(objetos.All(t => GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject) == 0),
             "La escena no tiene componentes con scripts perdidos.");
         Comprobar(EditorBuildSettings.scenes.Length == 1 && EditorBuildSettings.scenes[0].enabled &&
@@ -141,35 +142,44 @@ public static class VerificarModulo15
         resultados.Add("PASS " + mensaje);
     }
 
-    private static void CapturarConInterfaz()
+    public static void CapturarConInterfaz(string ruta = "Documentation/Artillery.png")
     {
         Camera camara = Camera.main;
         Canvas canvas = Object.FindFirstObjectByType<Canvas>();
         RenderMode modoAnterior = canvas.renderMode;
         Camera camaraAnterior = canvas.worldCamera;
         RenderTexture texturaAnterior = RenderTexture.active;
+        RenderTexture destinoAnterior = camara.targetTexture;
+        bool compilacionAsincrona = ShaderUtil.allowAsyncCompilation;
         float aspectoAnterior = camara.aspect;
         var destino = new RenderTexture(1600, 900, 24);
         var imagen = new Texture2D(1600, 900, TextureFormat.RGB24, false);
         try
         {
+            ShaderUtil.allowAsyncCompilation = false;
+            camara.targetTexture = destino;
             camara.aspect = 1600f / 900;
             canvas.renderMode = RenderMode.ScreenSpaceCamera;
             canvas.worldCamera = camara;
             canvas.planeDistance = 1;
+            CanvasScaler escalador = canvas.GetComponent<CanvasScaler>();
+            escalador.enabled = false;
+            escalador.enabled = true;
             Canvas.ForceUpdateCanvases();
             RenderPipeline.SubmitRenderRequest(camara,
                 new UniversalRenderPipeline.SingleCameraRequest { destination = destino });
             RenderTexture.active = destino;
             imagen.ReadPixels(new Rect(0, 0, 1600, 900), 0, 0);
             imagen.Apply();
-            File.WriteAllBytes("Documentation/Artillery.png", imagen.EncodeToPNG());
+            File.WriteAllBytes(ruta, imagen.EncodeToPNG());
         }
         finally
         {
             canvas.renderMode = modoAnterior;
             canvas.worldCamera = camaraAnterior;
+            camara.targetTexture = destinoAnterior;
             camara.aspect = aspectoAnterior;
+            ShaderUtil.allowAsyncCompilation = compilacionAsincrona;
             RenderTexture.active = texturaAnterior;
             Object.Destroy(imagen);
             Object.Destroy(destino);

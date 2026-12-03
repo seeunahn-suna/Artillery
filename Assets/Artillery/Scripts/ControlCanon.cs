@@ -9,10 +9,16 @@ public sealed class ControlCanon : MonoBehaviour
     [SerializeField] private Camera camara;
     [SerializeField] private LineRenderer direccion;
     [SerializeField] private Text textoAngulo;
+    [SerializeField] private Text textoDisparos;
+    [SerializeField] private Rigidbody prefabProyectil;
+    [SerializeField, Min(.1f)] private float velocidadDisparo = 22f;
+    [SerializeField, Min(.1f)] private float vidaProyectil = 8f;
     [SerializeField] private float anguloInicial = 40f;
     [SerializeField] private float anguloMinimo = 10f;
     [SerializeField] private float anguloMaximo = 80f;
     [SerializeField] private float velocidadAngular = 35f;
+    private int ultimoTotal = -1;
+    private int ultimosRestantes = -1;
 
     public float Angulo { get; private set; }
     public Transform EjeElevacion => ejeElevacion;
@@ -31,6 +37,35 @@ public sealed class ControlCanon : MonoBehaviour
             Plane plano = new Plane(Vector3.forward, ejeElevacion.position);
             if (plano.Raycast(rayo, out float distancia)) ApuntarHacia(rayo.GetPoint(distancia));
         }
+
+        if (Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(1)) IntentarDisparar();
+        ActualizarDisparos();
+    }
+
+    public bool IntentarDisparar()
+    {
+        AdministradorJuego administrador = AdministradorJuego.Instancia;
+        if (administrador == null || prefabProyectil == null || boca == null || ejeElevacion == null) return false;
+        // El presupuesto de toda la sesión pertenece al singleton, no a cada cañón.
+        if (administrador.DisparosRealizados >= administrador.DisparosPorJuego) return false;
+        if (!administrador.IntentarConsumirDisparo()) return false;
+
+        Rigidbody proyectil = Instantiate(prefabProyectil, boca.position + ejeElevacion.right * .25f, Quaternion.identity);
+        proyectil.name = "포탄";
+        proyectil.velocity = ejeElevacion.right * velocidadDisparo;
+        Destroy(proyectil.gameObject, vidaProyectil);
+        ActualizarDisparos();
+        return true;
+    }
+
+    private void ActualizarDisparos()
+    {
+        AdministradorJuego administrador = AdministradorJuego.Instancia;
+        if (textoDisparos == null || administrador == null) return;
+        if (ultimoTotal == administrador.DisparosPorJuego && ultimosRestantes == administrador.DisparosRestantes) return;
+        ultimoTotal = administrador.DisparosPorJuego;
+        ultimosRestantes = administrador.DisparosRestantes;
+        textoDisparos.text = $"{ultimosRestantes} / {ultimoTotal}";
     }
 
     public void ApuntarHacia(Vector3 punto)

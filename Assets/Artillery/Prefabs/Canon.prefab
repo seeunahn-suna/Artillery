@@ -472,6 +472,11 @@ MonoBehaviour:
   camara: {fileID: 0}
   direccion: {fileID: 3205561939117489773}
   textoAngulo: {fileID: 0}
+  textoDisparos: {fileID: 0}
+  prefabProyectil: {fileID: 4691746999114963755, guid: 7898ec83f052bf840821423b943b05a9,
+    type: 3}
+  velocidadDisparo: 22
+  vidaProyectil: 8
   anguloInicial: 40
   anguloMinimo: 10
   anguloMaximo: 80

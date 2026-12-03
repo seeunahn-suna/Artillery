@@ -11,8 +11,6 @@ PASS El límite superior de apuntado es 80 grados.
 PASS Apuntar hacia un punto diagonal produce 45 grados.
 PASS El giro del cañón permanece en una única dimensión del plano de pantalla.
 PASS Los obstáculos y la fortaleza tienen colisiones preparadas.
-PASS Los nombres de los objetos de Hierarchy están en coreano.
+PASS Hierarchy conserva los nombres coreanos y AdministradorJuego usa el nombre del enunciado.
 PASS La escena no tiene componentes con scripts perdidos.
 PASS Artillery es la escena inicial de la compilación.
-PASS El controlador está activo en Play.
-PASS La escena se ejecuta en Play sin errores de consola.
