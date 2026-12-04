@@ -495,18 +495,33 @@ PrefabInstance:
       objectReference: {fileID: 1453283127}
     - target: {fileID: 1682614834522921437, guid: 900fab602524e034f8b24b8bd66ec707,
         type: 3}
+      propertyPath: anguloInicial
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1682614834522921437, guid: 900fab602524e034f8b24b8bd66ec707,
+        type: 3}
       propertyPath: textoDisparos
       value: 
       objectReference: {fileID: 196235770}
     - target: {fileID: 3205561939117489773, guid: 900fab602524e034f8b24b8bd66ec707,
         type: 3}
       propertyPath: m_Positions.Array.data[0].x
-      value: -15.907869
+      value: -15.478958
+      objectReference: {fileID: 0}
+    - target: {fileID: 3205561939117489773, guid: 900fab602524e034f8b24b8bd66ec707,
+        type: 3}
+      propertyPath: m_Positions.Array.data[0].y
+      value: 2.3447897
       objectReference: {fileID: 0}
     - target: {fileID: 3205561939117489773, guid: 900fab602524e034f8b24b8bd66ec707,
         type: 3}
       propertyPath: m_Positions.Array.data[1].x
-      value: -14.620915
+      value: -13.900275
+      objectReference: {fileID: 0}
+    - target: {fileID: 3205561939117489773, guid: 900fab602524e034f8b24b8bd66ec707,
+        type: 3}
+      propertyPath: m_Positions.Array.data[1].y
+      value: 2.9193838
       objectReference: {fileID: 0}
     - target: {fileID: 5144206000450527127, guid: 900fab602524e034f8b24b8bd66ec707,
         type: 3}
@@ -562,6 +577,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7750294688219891195, guid: 900fab602524e034f8b24b8bd66ec707,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9848078
+      objectReference: {fileID: 0}
+    - target: {fileID: 7750294688219891195, guid: 900fab602524e034f8b24b8bd66ec707,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.17364821
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2461,7 +2486,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "40\xB0"
+  m_Text: "20\xB0"
 --- !u!222 &1453283128
 CanvasRenderer:
   m_ObjectHideFlags: 0

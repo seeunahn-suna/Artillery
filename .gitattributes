@@ -3,6 +3,7 @@
 *.unity text eol=lf
 *.prefab text eol=lf
 *.asset text eol=lf
+*.shadergraph text eol=lf
 *.mat text eol=lf
 *.meta text eol=lf
 *.json text eol=lf
@@ -11,3 +12,4 @@
 *.cmd text eol=crlf
 .vsconfig text eol=lf
 *.png binary
+*.ogg binary

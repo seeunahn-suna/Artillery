@@ -1,0 +1,29 @@
+PASS La escena Artillery está abierta.
+PASS Universal Render Pipeline está asignado y activo.
+PASS El prefab Canon está guardado.
+PASS El prefab BarreraMadera está guardado.
+PASS El prefab ObstaculoPiedra está guardado.
+PASS El prefab Fortaleza está guardado.
+PASS El cañón tiene asignados el eje y la boca.
+PASS La cámara lateral es perpendicular al plano de apuntado XY.
+PASS El límite inferior de apuntado es 10 grados.
+PASS El límite superior de apuntado es 80 grados.
+PASS Apuntar hacia un punto diagonal produce 45 grados.
+PASS El giro del cañón permanece en una única dimensión del plano de pantalla.
+PASS Los obstáculos y la fortaleza tienen colisiones preparadas.
+PASS Hierarchy conserva los nombres coreanos y AdministradorJuego usa el nombre del enunciado.
+PASS La escena no tiene componentes con scripts perdidos.
+PASS Artillery es la escena inicial de la compilación.
+PASS La bala utiliza el Shader Graph y no tiene errores de shader.
+PASS El prefab tiene asignados el impacto y la estela.
+PASS La explosión propia combina tres emisores de una sola ráfaga.
+PASS El efecto utiliza la textura descargada de OpenGameArt.
+PASS AudioSource tiene el sonido de cañón y no lo reproduce al iniciar.
+PASS El clip importado contiene muestras de audio no silenciosas.
+PASS Un disparo permitido lanza la bala y reproduce el AudioSource.
+PASS El primer impacto crea una explosión y retira la bala.
+PASS La explosión emite partículas visibles después del impacto.
+PASS Sin munición no aparece otra bala ni vuelve a reproducirse el audio.
+PASS La explosión y la estela se eliminan al terminar el efecto.
+PASS Eliminar los efectos no repone la munición de la sesión.
+PASS El recorrido de disparo, audio e impacto no genera errores de consola.

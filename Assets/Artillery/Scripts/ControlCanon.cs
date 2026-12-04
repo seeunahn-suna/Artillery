@@ -13,6 +13,8 @@ public sealed class ControlCanon : MonoBehaviour
     [SerializeField] private Rigidbody prefabProyectil;
     [SerializeField, Min(.1f)] private float velocidadDisparo = 22f;
     [SerializeField, Min(.1f)] private float vidaProyectil = 8f;
+    [SerializeField] private AudioSource fuenteDisparo;
+    [SerializeField] private AudioClip sonidoDisparo;
     [SerializeField] private float anguloInicial = 40f;
     [SerializeField] private float anguloMinimo = 10f;
     [SerializeField] private float anguloMaximo = 80f;
@@ -54,6 +56,7 @@ public sealed class ControlCanon : MonoBehaviour
         proyectil.name = "포탄";
         proyectil.velocity = ejeElevacion.right * velocidadDisparo;
         Destroy(proyectil.gameObject, vidaProyectil);
+        if (fuenteDisparo != null && sonidoDisparo != null) fuenteDisparo.PlayOneShot(sonidoDisparo);
         ActualizarDisparos();
         return true;
     }
