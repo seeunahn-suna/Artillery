@@ -1,0 +1,8 @@
+25 CC0 bang / firework SFX
+Autor: rubberduck.
+Licencia indicada en la página original: CC0 1.0 Universal.
+Página: https://opengameart.org/content/25-cc0-bang-firework-sfx
+Descarga del paquete: https://opengameart.org/sites/default/files/25-CC0-bang-sfx.zip
+Archivo utilizado: cannon_01.ogg, sin modificar.
+Licencia: https://creativecommons.org/publicdomain/zero/1.0/
+La conversión a mono y la compresión son ajustes de importación de Unity.

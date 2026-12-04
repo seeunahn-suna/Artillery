@@ -1,0 +1,6 @@
+Base de BalaEnergetica.shadergraph: ShaderGraphBala.shadergraph de diegohdezr.
+Proyecto: https://github.com/diegohdezr/Artillery
+Fuente: https://github.com/diegohdezr/Artillery/blob/master/AtrilleryURP/Assets/_ShaderGraphs/ShaderGraphBala.shadergraph
+Copyright (c) 2022 diegohdezr.
+Licencia MIT: se conserva el texto completo en LICENSE.txt, dentro de esta carpeta.
+Adaptación: nueva mezcla de colores azul/turquesa, emisión dorada HDR, remapeo del pulso, nuevo nodo Lerp y ajustes de las franjas y del material.

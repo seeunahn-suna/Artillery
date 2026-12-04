@@ -1,0 +1,7 @@
+Explosion particles sprite atlas (versión 512x512)
+Autores: TheJosh; trabajo original de Kenney (Kenney.nl).
+Licencia indicada en la página original: CC0 1.0 Universal.
+Página: https://opengameart.org/content/explosion-particles-sprite-atlas
+Descarga: https://opengameart.org/sites/default/files/explosion_atlas_512x512.png
+Licencia: https://creativecommons.org/publicdomain/zero/1.0/
+Archivo original sin modificar; el sistema de partículas del proyecto configura la animación y las ráfagas.
