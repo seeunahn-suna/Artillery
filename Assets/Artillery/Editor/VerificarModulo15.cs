@@ -63,9 +63,10 @@ public static class VerificarModulo15
             "Hierarchy conserva los nombres coreanos y AdministradorJuego usa el nombre del enunciado.");
         Comprobar(objetos.All(t => GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject) == 0),
             "La escena no tiene componentes con scripts perdidos.");
-        Comprobar(EditorBuildSettings.scenes.Length == 1 && EditorBuildSettings.scenes[0].enabled &&
-            EditorBuildSettings.scenes[0].path == CrearModulo15.Escena,
-            "Artillery es la escena inicial de la compilación.");
+        string inicial = File.Exists(ConfigurarModulo18.Inicio) ? ConfigurarModulo18.Inicio : CrearModulo15.Escena;
+        Comprobar(EditorBuildSettings.scenes[0].enabled && EditorBuildSettings.scenes[0].path == inicial &&
+            EditorBuildSettings.scenes.Any(s => s.enabled && s.path == CrearModulo15.Escena),
+            "La compilación incluye el juego y empieza en la escena inicial correspondiente al módulo.");
         GuardarInforme();
         Debug.Log("Validación del módulo 15 superada.");
     }
@@ -123,7 +124,7 @@ public static class VerificarModulo15
     {
         PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone, ScriptingImplementation.Mono2x);
         BuildReport informe = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
-            scenes = new[] { CrearModulo15.Escena },
+            scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray(),
             locationPathName = "Builds/Windows/Artillery.exe",
             target = BuildTarget.StandaloneWindows64,
             options = BuildOptions.None

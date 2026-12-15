@@ -1,0 +1,36 @@
+PASS Inicio es la primera escena de la compilación; Artillery es la segunda.
+PASS Los menús usan InputSystemUIInputModule.
+PASS El asset editable contiene ModificarFuerza y disparo para teclado, ratón y mando.
+PASS El proyecto utiliza exclusivamente el nuevo Input System.
+PASS Cómo jugar abre sus instrucciones desde el botón guardado.
+PASS Confirmar Jugar con teclado carga una partida de cinco disparos.
+PASS Durante el juego el stick izquierdo no navega ni modifica el Slider seleccionado.
+PASS El Canvas con Slider está situado encima del cañón.
+PASS El Shader Graph del módulo 17 sigue compilando.
+PASS La InputAction ModificarFuerza aumenta la fuerza con W y actualiza el Slider.
+PASS Ambos sticks del mando modifican ángulo y fuerza.
+PASS La fuerza tiene un límite superior de 30.
+PASS La fuerza tiene un límite inferior de 12.
+PASS Cambiar el Slider también cambia la fuerza utilizada por el cañón.
+PASS X/A del mando lanza exactamente una bala y consume un disparo.
+PASS La velocidad inicial del Rigidbody corresponde al valor actual de fuerza.
+PASS El disparo conserva el sonido del módulo 17.
+PASS No se puede lanzar otra bala mientras hay una en vuelo.
+PASS Escape abre la pausa y detiene la simulación.
+PASS En pausa no cambia el cañón ni se consume munición.
+PASS Escape reanuda la partida.
+PASS El impacto sigue generando fuego, chispas y humo.
+PASS Cuatro impactos contra la madera permiten continuar hasta la quinta bala.
+PASS El clic derecho funciona y gastar la última bala no declara una derrota prematura.
+PASS La derrota aparece después del último impacto y bloquea los disparos.
+PASS El intento sin munición no vuelve a reproducir el sonido.
+PASS Reintentar restablece la escena, fuerza y cinco disparos.
+PASS Una recarga ordinaria mantiene la munición y una sola instancia del singleton.
+PASS Espacio dispara con teclado después de haber utilizado mando y ratón.
+PASS Un impacto físico en la fortaleza gana incluso con la última bala.
+PASS La victoria bloquea nuevos disparos y deja terminar las partículas.
+PASS El resultado permite volver al menú inicial.
+PASS Confirmar Jugar con mando inicia otra partida sin un disparo involuntario.
+PASS Start/Options del mando abre la pausa.
+PASS Salir de la pausa hacia el inicio restablece el tiempo.
+PASS El recorrido completo no genera errores de consola.

@@ -1,0 +1,12 @@
+Prueba del ejecutable Windows x64 generado con Unity 2022.3.62f3.
+
+PASS El ejecutable abre la escena Inicio y el botón Jugar carga el nivel.
+PASS Arrastrar el Slider cambia el texto de fuerza de 22.0 a 27.8 sin modificar el ángulo de 20 grados.
+PASS El botón Pausa abre su pantalla y Continuar devuelve al nivel.
+PASS Un clic derecho lanza una bala y cambia el contador de 5/5 a 4/5.
+PASS El impacto posterior en la fortaleza muestra la pantalla de victoria.
+PASS Menú principal regresa al inicio.
+PASS Salir cierra el ejecutable.
+PASS No aparecen excepciones en el registro de esta prueba del ejecutable.
+
+Alcance: comprobación manual por ratón. Teclado y mando se comprobaron mediante dispositivos virtuales en las pruebas de integración de Unity; no se afirma una prueba con un mando físico.

@@ -3,7 +3,9 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags: []
+  tags:
+  - "\uCD1D\uC54C"
+  - "\uC815\uACBD"
   layers:
   - Default
   - TransparentFX

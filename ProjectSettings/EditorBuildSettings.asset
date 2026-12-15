@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Artillery/Scenes/Inicio.unity
+    guid: 2cddcf3028b816f4d8b9515041eb963c
+  - enabled: 1
     path: Assets/Artillery/Scenes/Artillery.unity
     guid: 6a9defa28c1d067459a1bb3ae45e4c09
   m_configObjects: {}
