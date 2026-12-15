@@ -39,6 +39,9 @@ public sealed class AdministradorJuego : MonoBehaviour
         return true;
     }
 
+    // Se llama desde Jugar/Reintentar, nunca por una simple recarga de escena.
+    public void ComenzarNuevaPartida() => disparosRealizados = 0;
+
     private void OnValidate() => disparosPorJuego = Mathf.Max(0, disparosPorJuego);
 
     private void OnDestroy()

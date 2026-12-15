@@ -1,28 +1,69 @@
-# Artillery · Módulos 15, 16 y 17
+# Artillery · Módulos 15–18
 
-Proyecto de artillería con cámara lateral, cañón orientable, obstáculos y fortaleza. Incluye un singleton para la munición, partículas de explosión, Shader Graph en la bala y sonido de disparo.
+Proyecto de artillería con cámara lateral, cañón orientable, obstáculos y fortaleza. Incluye un singleton para la munición, partículas, Shader Graph, sonido y un ciclo completo con Input System, fuerza ajustable y menús.
 
 ![Explosión al impactar](Documentation/Modulo17Explosion.png)
 
 ## Abrir y probar
 
-1. Clonar este repositorio y seleccionar la rama `Practica-Modulo-17`.
+1. Clonar este repositorio y seleccionar la rama `Practica-Modulo-18`.
 2. Añadir la carpeta del repositorio en Unity Hub y abrir con **Unity 2022.3.62f3 LTS**.
-3. Abrir `Assets/Artillery/Scenes/Artillery.unity`.
-4. Pulsar **Play**. La escena y todos sus modelos ya están guardados; no se generan al iniciar el juego.
+3. Abrir `Assets/Artillery/Scenes/Inicio.unity`.
+4. Pulsar **Play** y elegir **Jugar**. Las escenas y los modelos están guardados; no se generan al iniciar el juego.
 5. Usar **A/D** o **flechas izquierda/derecha** para inclinar el cañón. Mantener **clic izquierdo** a la derecha del cañón para apuntar hacia el cursor.
 6. Pulsar **Espacio** o **clic derecho** para disparar. Cada pulsación lanza un proyectil y consume un disparo.
-7. Agotar los **5 disparos** iniciales: el indicador llega a `0 / 5` y los siguientes intentos quedan bloqueados.
+7. Ajustar la fuerza con **W/S**, **arriba/abajo** o arrastrando la barra situada encima del cañón. **Esc** abre la pausa.
+8. Un impacto directo en cualquier parte de la fortaleza produce la victoria. Si las cinco balas terminan sin alcanzarla, aparece la derrota. Esperar a que termine cada disparo antes de lanzar el siguiente.
 
 El ángulo inicial es **20°**, para que el primer disparo pueda impactar en el escenario visible. Con **10°** se puede observar rápidamente la explosión contra la barrera de madera. El sonido se reproduce al disparar; el efecto de partículas aparece al primer impacto. Una bala que no golpea nada se retira a los ocho segundos.
 
-Una sesión comienza al entrar en Play o abrir el ejecutable. Recargar la escena conserva la munición gastada. Para iniciar otra sesión en el editor, detener Play y volver a iniciarlo; en el ejecutable, cerrarlo y abrirlo de nuevo.
+**Jugar** y **Reintentar** comienzan una partida con cinco disparos. Una recarga ordinaria de la escena conserva la munición gastada; solo las acciones explícitas de nueva partida reinician el contador del singleton. También se puede abrir `Artillery.unity` directamente para probar el nivel en el editor.
 
 En Windows, `AbrirArtillery.cmd` abre este proyecto con la optimización Burst desactivada para esa sesión. Se incluye porque el control de aplicaciones de este equipo bloquea las bibliotecas generadas por Burst. El apuntado y URP funcionan con su ejecución administrada; el lanzador no cambia los ajustes de seguridad de Windows ni los de otros proyectos. Se puede indicar otra ruta al editor mediante la variable de entorno `UNITY_EDITOR`.
 
 El apuntado está limitado entre **10° y 80°**. El indicador muestra el ángulo y una línea señala la dirección de la boca del cañón. La cámara mira al plano XY y el eje gira solamente alrededor de Z.
 
-El módulo 15 prepara el escenario, el 16 incorpora el singleton y los disparos, y el 17 añade sus efectos visuales y el audio. El daño y la destrucción de la fortaleza quedan fuera de estas actividades.
+El módulo 15 prepara el escenario, el 16 incorpora el singleton, el 17 añade los efectos y el 18 completa la entrada y el ciclo de juego. Los obstáculos continúan bloqueando los tiros. La fortaleza se oculta al recibir un impacto y termina la partida; no se simula un derrumbe físico.
+
+## Input System y ciclo de juego del módulo 18
+
+Se incorpora **Input System 1.7.0** y se activa únicamente el sistema nuevo. `ControlCanon` lee acciones del asset editable `Assets/Artillery/Input/ArtilleryControls.inputactions`; no consulta `UnityEngine.Input`. Cada cañón instancia sus acciones, las habilita al activarse y las deshabilita al salir. Los menús utilizan `InputSystemUIInputModule`, con navegación por teclado, ratón y mando.
+
+| Acción | Teclado y ratón | Mando |
+| --- | --- | --- |
+| Apuntar | A/D, izquierda/derecha; mantener clic izquierdo sobre el escenario | Stick izquierdo horizontal |
+| ModificarFuerza | W/S, arriba/abajo; arrastrar el Slider | Stick derecho vertical |
+| Disparar | Espacio o clic derecho | Botón sur: X en PlayStation / A en Xbox |
+| Pausar / continuar | Esc o botón de pausa | Start / Options |
+| Menús | Ratón; arriba/abajo y Enter | Cruceta/stick y X/A |
+
+`ModificarFuerza` es una InputAction de tipo Value/Axis. Su valor modifica la fuerza a razón de 8 unidades por segundo, independiente de la tasa de frames. El Slider limita el valor entre **12 y 30**, empieza en **22** y actualiza el texto. Su valor determina la magnitud de la velocidad inicial de la bala; la dirección sigue dependiendo del ángulo del cañón. Arrastrar el Slider y usar una acción de entrada pasan por la misma función `EstablecerFuerza`.
+
+Se usa `UnityEngine.UI.Slider`, que pertenece al Canvas de uGUI ya utilizado por este prototipo. El enlace del enunciado corresponde a `UIElements.Slider`, de UI Toolkit; esa clase no es un componente de Canvas. Referencias: [acciones de Input System](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.7/manual/Actions.html) y [Slider de uGUI](https://docs.unity3d.com/Packages/com.unity.ugui@1.0/manual/script-Slider.html).
+
+`PartidaArtillery` controla los estados Jugando, Pausa, Victoria y Derrota. Registra la bala en vuelo para impedir disparos simultáneos y para esperar el último impacto o la expiración de la bala antes de declarar una derrota. `ObjetivoFortaleza` recibe la colisión real de `ImpactoProyectil`; una victoria con la última bala tiene prioridad sobre la derrota por munición.
+
+La pausa detiene la física mediante `Time.timeScale = 0`, bloquea los controles del cañón y conserva la navegación del menú. Continuar, reintentar y volver al inicio restauran el tiempo. Las pantallas de resultado bloquean nuevos disparos y dejan terminar las partículas y el audio del impacto.
+
+```mermaid
+flowchart LR
+    Inicio -->|Jugar: cinco disparos| Jugando
+    Jugando -->|Esc / Options| Pausa
+    Pausa -->|Continuar| Jugando
+    Jugando -->|Impacto en fortaleza| Victoria
+    Jugando -->|Sin balas ni proyectiles en vuelo| Derrota
+    Victoria -->|Reintentar| Jugando
+    Derrota -->|Reintentar| Jugando
+    Pausa -->|Menú principal| Inicio
+    Victoria -->|Menú principal| Inicio
+    Derrota -->|Menú principal| Inicio
+```
+
+Las dos escenas están incluidas en Build Settings, con **Inicio** primero. Se conserva la paleta beige, turquesa y azul del escenario. El menú incluye Jugar, Cómo jugar y Salir; la pausa incluye Continuar, Reintentar y Menú principal; ambos resultados permiten volver a jugar o regresar al inicio. Se conservan las etiquetas coreanas añadidas por el usuario.
+
+Para un tiro de referencia que alcanza la fortaleza: **25° y fuerza 22**. Con 10° y fuerza 22 se puede ver rápidamente el impacto contra la madera. La actividad se puede probar sin tener un mando conectado; las pruebas automáticas inyectan estados de dispositivos virtuales y la compatibilidad física del mando se puede comprobar después en Unity.
+
+`ConfigurarModulo18.Preparar` amplía los assets guardados. `VerificarModulo18.Probar` superó **36 comprobaciones**: menús, tres tipos de entrada, Slider, pausa, último disparo, victoria, derrota, reintento, persistencia y efectos anteriores. Informe y capturas: `Documentation/ValidacionModulo18.txt` y `Documentation/Modulo18*.png`. La compilación de Windows también se probó con ratón: barra de fuerza, pausa, disparo, victoria, retorno al inicio y salida. La entrada física de un mando queda disponible para probar con el dispositivo del usuario; las comprobaciones automáticas usan dispositivos virtuales.
 
 ## Partículas y audio del módulo 17
 
@@ -60,7 +101,12 @@ El campo `disparosPorJuego` es privado y serializado, con valor inicial **5**. L
 
 - Plantilla oficial de Unity **3D URP**: `com.unity.template.urp-blank` **14.0.0**.
 - **Universal Render Pipeline 14.0.12**, con los assets de renderizado y los niveles de calidad de la plantilla asignados.
-- `Assets/Artillery/Scenes/Artillery.unity`: escena inicial incluida en Build Settings.
+- `Assets/Artillery/Scenes/Artillery.unity`: escena de juego incluida en Build Settings.
+- `Assets/Artillery/Scenes/Inicio.unity`: menú inicial del módulo 18; primera escena de Build Settings.
+- `Assets/Artillery/Input/ArtilleryControls.inputactions`: acciones editables del cañón y la pausa.
+- `Assets/Artillery/Scripts/PartidaArtillery.cs`: estados y navegación del ciclo de juego.
+- `Assets/Artillery/Scripts/MenuArtillery.cs`: inicio, instrucciones y salida.
+- `Assets/Artillery/Scripts/ObjetivoFortaleza.cs`: objetivo de victoria por impacto.
 - `Assets/Artillery/Prefabs/Canon.prefab`: cañón con base, soportes, eje de elevación, tubo hueco y boca.
 - `Assets/Artillery/Prefabs/Proyectil.prefab`: proyectil con Rigidbody, gravedad y colisión continua.
 - `Assets/Artillery/Prefabs/Explosion.prefab`: fogonazo, chispas y humo.
@@ -115,6 +161,6 @@ La compilación de Windows x64 terminó con **0 errores y 1 advertencia**, corre
 
 **Artillery → Compilar Windows** genera `Builds/Windows/Artillery.exe`. El informe se guarda en [Documentation/Compilacion.txt](Documentation/Compilacion.txt). La carpeta de compilación queda excluida de Git, junto con `Library`, `Temp`, `Logs` y los ajustes locales del editor.
 
-La rama `main` conserva la plantilla inicial. `Practica-Modulo-15` contiene el escenario, `Practica-Modulo-16` añade el singleton y los disparos, y `Practica-Modulo-17` incorpora los efectos. El PR del módulo 17 parte de la rama del módulo 16 mientras esa entrega sigue pendiente de integrar.
+La rama `main` conserva la plantilla inicial. `Practica-Modulo-15` contiene el escenario, `Practica-Modulo-16` añade el singleton, `Practica-Modulo-17` incorpora los efectos y `Practica-Modulo-18` añade Input System y completa el ciclo. El PR del módulo 18 parte del módulo 17 mientras esa entrega sigue pendiente de integrar. Los informes de los módulos anteriores se conservan como evidencia histórica; la comprobación actual del juego completo es `VerificarModulo18`.
 
 Referencia: [creación de proyectos URP en la documentación oficial de Unity](https://docs.unity.cn/Packages/com.unity.render-pipelines.universal%4014.0/manual/creating-a-new-project-with-urp).
